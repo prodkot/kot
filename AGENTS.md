@@ -12,6 +12,27 @@ This is a Windows VPN client with privileged networking and a local WebView2 UI.
 
 Do not merge PRs, merge changes into main, publish releases, replace published installers or force-push without explicit authorization. Build/test authorization does not imply merge, publication or replacement authorization.
 
+## Development board and issue handoff
+
+The owner describes work in ordinary language. The receiving agent maintains one [repository Issue](https://github.com/prodkot/kot/issues) per distinct outcome. Look for an existing open or closed issue, PR or implementation first. Update the matching issue when appropriate. Keep the requested outcome, expected behavior, testable acceptance criteria, required checks, links and unresolved questions in the issue so another agent can take it without a chat transcript. Record priority as a label (P1 high, P2 normal, P3 low), type as a descriptive label, release as a milestone, and prerequisites as GitHub issue dependencies. Leave the milestone unset until a release is agreed. Identify proposed priorities and uncertain requirements as such.
+
+Use the linked Project **Разработка kot** on the [repository Projects page](https://github.com/prodkot/kot/projects). Its Status field owns the workflow. While [Project setup and access verification](https://github.com/prodkot/kot/issues/74) is pending, the repository uses one status label per issue. Apply the same intake, claim and acceptance rules to that label. Once the Project is accessible, import the existing issues and their status values, verify them, then remove the interim status labels from the items. An agent who loses Project access after this cutover reports the gap before claiming work. Do not start a parallel board.
+
+| Status | When to use it |
+| --- | --- |
+| Входящие | A new request or separately discovered problem needs triage. |
+| Запланировано | Scope and acceptance criteria are clear and the work has been selected. |
+| В работе | A named agent has claimed the work and recorded its starting revision and branch. |
+| На проверке | Implementation and the agent's checks are complete. Supply commit, PR, test results, limitations and steps for the owner's manual check. Keep the issue open. |
+| Готово | The owner has explicitly confirmed the result. Record the confirmation in the issue, update Status and close it. |
+| Заблокировано | Record the obstacle, what can continue and the condition for resuming. Link actual prerequisites. Reassess when they change. |
+
+- For intake, capture the user's request in an issue, add it to the Project and set **Входящие**. Check the saved issue, membership and status by reading them back. When acceptance or target is unclear, record the open question. Never silently expand requirements, delete tasks or create duplicates. Track distinct findings separately and link them to the work that uncovered them.
+- For a release batch, filter by repository, requested milestone and **Запланировано**. Read dependencies, assignees, PRs and active branches. Order unblocked work by prerequisite, then priority. Check for overlapping changes, assign the issue and record the agent, branch and base SHA. Re-read the claim before editing, especially when agents share an account. Return to the query between tasks and record any blockers.
+- Update status as work progresses. Record commit and build identity, environment, passed, failed and skipped checks, remaining limitations and the next action. Use plain issue references in PRs and commits. Avoid automatic issue-closing keywords or Project workflows that close or mark work done on merge. Passing CI does not replace the owner's manual check.
+- Keep public records usable with sanitized summaries. Route confidential security findings through [SECURITY.md](SECURITY.md). Keep raw diagnostics, subscription URLs, secrets and private test artifacts out of Issues, Projects, PRs and commit messages. Record a safe evidence identifier and how an authorized reviewer can obtain it.
+- Validate access with the identity that will do the work. It needs read/write access to Issues and to this Project. For GitHub CLI using a classic OAuth token, Projects requires the `project` scope. Successful issue edits alone verify only repository access. Use a real issue to verify adding an item, setting its actual status and reading it back. Verify the board view is grouped by Status and automatic completion workflows respect manual acceptance.
+
 ## Build channels
 
 [Release/LIFECYCLE.md](Release/LIFECYCLE.md) is the authoritative lifecycle policy for every future version and agent. Read it before choosing a channel, preparing or handing off a build, claiming readiness, merging or publishing. Reconcile conflicting summaries with it; historical reports do not override it.
